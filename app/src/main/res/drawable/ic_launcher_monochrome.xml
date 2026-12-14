@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+  <group android:scaleX="0.66" android:scaleY="0.66" android:translateX="23.64" android:translateY="21">
+    <!-- cup ring: outer circle with the coffee circle cut out -->
+    <path android:fillColor="#000000" android:fillType="evenOdd" android:pathData="M10,50a36,36 0,1 0,72 0a36,36 0,1 0,-72 0zM18,50a28,28 0,1 0,56 0a28,28 0,1 0,-56 0z"/>
+    <path android:strokeColor="#000000" android:strokeWidth="8" android:pathData="M78,40a12,12 0,0 1,0 22"/>
+    <path android:fillColor="#000000" android:pathData="M46,68C28,56 30,40 39,38c4,-1 6,2 7,4c1,-2 3,-5 7,-4c9,2 11,18 -7,30z"/>
+  </group>
+</vector>

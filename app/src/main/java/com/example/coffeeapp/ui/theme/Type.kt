@@ -1,34 +1,46 @@
 package com.example.coffeeapp.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import com.example.coffeeapp.R
 
-// Set of Material typography styles to start with
+// One variable font file, one entry per weight used in the app
+@OptIn(ExperimentalTextApi::class)
+val PlusJakartaSans = FontFamily(
+    listOf(
+        FontWeight.Normal to 400,
+        FontWeight.Medium to 500,
+        FontWeight.SemiBold to 600,
+        FontWeight.Bold to 700
+    ).map { (weight, value) ->
+        Font(
+            R.font.plus_jakarta_sans,
+            weight,
+            variationSettings = FontVariation.Settings(FontVariation.weight(value))
+        )
+    }
+)
+
+private val base = Typography()
+
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displayLarge = base.displayLarge.copy(fontFamily = PlusJakartaSans),
+    displayMedium = base.displayMedium.copy(fontFamily = PlusJakartaSans),
+    displaySmall = base.displaySmall.copy(fontFamily = PlusJakartaSans),
+    headlineLarge = base.headlineLarge.copy(fontFamily = PlusJakartaSans),
+    headlineMedium = base.headlineMedium.copy(fontFamily = PlusJakartaSans),
+    headlineSmall = base.headlineSmall.copy(fontFamily = PlusJakartaSans),
+    titleLarge = base.titleLarge.copy(fontFamily = PlusJakartaSans),
+    titleMedium = base.titleMedium.copy(fontFamily = PlusJakartaSans),
+    titleSmall = base.titleSmall.copy(fontFamily = PlusJakartaSans),
+    bodyLarge = base.bodyLarge.copy(fontFamily = PlusJakartaSans),
+    bodyMedium = base.bodyMedium.copy(fontFamily = PlusJakartaSans),
+    bodySmall = base.bodySmall.copy(fontFamily = PlusJakartaSans),
+    labelLarge = base.labelLarge.copy(fontFamily = PlusJakartaSans),
+    labelMedium = base.labelMedium.copy(fontFamily = PlusJakartaSans),
+    labelSmall = base.labelSmall.copy(fontFamily = PlusJakartaSans)
 )

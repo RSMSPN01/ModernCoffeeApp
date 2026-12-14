@@ -5,5 +5,7 @@ data class Product(
     val name: String,
     val price: Double,
     val description: String,
-    val image: Int
+    val category: String,
+    val image: Int,
+    val thumbnail: Int
 )

@@ -2,6 +2,7 @@ package com.example.coffeeapp.navigation
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -13,10 +14,20 @@ import com.example.coffeeapp.screen.favoritescreen.FavoriteScreen
 import com.example.coffeeapp.screen.homescreen.HomeScreen
 import com.example.coffeeapp.screen.profilescreen.ProfileScreen
 import com.example.coffeeapp.screen.welcomescreen.WelcomeScreen
+import com.example.coffeeapp.viewmodel.CartViewModel
+import com.example.coffeeapp.viewmodel.FavoritesViewModel
+import com.example.coffeeapp.viewmodel.HomeViewModel
+import com.example.coffeeapp.viewmodel.ProfileViewModel
+import com.example.coffeeapp.viewmodel.ThemeViewModel
 
 @Composable
-fun NavGraph() {
+fun NavGraph(themeViewModel: ThemeViewModel) {
     val navController = rememberNavController()
+    // Created here, outside the NavHost, so they belong to the Activity and are shared by every screen
+    val cartViewModel: CartViewModel = viewModel()
+    val favoritesViewModel: FavoritesViewModel = viewModel()
+    val profileViewModel: ProfileViewModel = viewModel()
+    val homeViewModel: HomeViewModel = viewModel()
     NavHost(
         navController = navController,
         startDestination = NavRoutes.WelcomeScreen
@@ -25,7 +36,7 @@ fun NavGraph() {
             WelcomeScreen(navController)
         }
         composable <NavRoutes.HomeScreen>{
-            HomeScreen(navController)
+            HomeScreen(navController, cartViewModel, favoritesViewModel, homeViewModel)
         }
         composable <NavRoutes.DetailScreen>{ backStackEntry ->
             val route =
@@ -38,20 +49,22 @@ fun NavGraph() {
             if (product != null) {
                 DetailScreenUi(
                     product = product,
-                    navController = navController
+                    navController = navController,
+                    cartViewModel = cartViewModel,
+                    favoritesViewModel = favoritesViewModel
                 )
             } else {
                 Text("Coffee not found")
             }
         }
         composable < NavRoutes.CartScreen>{
-            CartScreen(navController)
+            CartScreen(navController, cartViewModel)
         }
         composable < NavRoutes.FavoriteScreen>{
-            FavoriteScreen(navController)
+            FavoriteScreen(navController, favoritesViewModel)
         }
         composable < NavRoutes.ProfileScreen>{
-            ProfileScreen(navController)
+            ProfileScreen(navController, profileViewModel, themeViewModel)
         }
         }
     }

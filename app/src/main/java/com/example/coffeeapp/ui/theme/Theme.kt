@@ -1,58 +1,96 @@
 package com.example.coffeeapp.ui.theme
 
-import android.app.Activity
-import android.os.Build
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+object AppShapes {
+    val Card = RoundedCornerShape(22.dp)
+    val Small = RoundedCornerShape(16.dp)
+    val Control = RoundedCornerShape(14.dp)
+    val Button = RoundedCornerShape(18.dp)
+    val Pill = RoundedCornerShape(percent = 50)
+}
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+object AppDims {
+    val ScreenPadding = 20.dp
+    val ButtonHeight = 56.dp
+    val MinTouch = 44.dp
+    val MaxContentWidth = 640.dp
+}
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+private val LocalAppColors = staticCompositionLocalOf { LightAppColors }
+
+object AppTheme {
+    val colors: AppColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalAppColors.current
+}
+
+// Card look: surface fill, 22dp corners, 1dp outline
+@Composable
+fun Modifier.appCard(): Modifier {
+    val c = AppTheme.colors
+    return this
+        .clip(AppShapes.Card)
+        .background(c.surface)
+        .border(1.dp, c.outline, AppShapes.Card)
+}
+
+private fun AppColors.toScheme(dark: Boolean): ColorScheme =
+    (if (dark) darkColorScheme() else lightColorScheme()).copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        primaryContainer = softFill,
+        onPrimaryContainer = primary,
+        secondary = primary,
+        onSecondary = onPrimary,
+        secondaryContainer = softFill,
+        onSecondaryContainer = primary,
+        tertiary = primary,
+        onTertiary = onPrimary,
+        background = background,
+        onBackground = text,
+        surface = surface,
+        onSurface = text,
+        surfaceVariant = softFill,
+        onSurfaceVariant = mutedText,
+        inverseSurface = text,
+        inverseOnSurface = background,
+        outline = outline,
+        outlineVariant = outline,
+        error = danger,
+        surfaceContainerLowest = surface,
+        surfaceContainerLow = surface,
+        surfaceContainer = surface,
+        surfaceContainerHigh = surface,
+        surfaceContainerHighest = surface
+    )
 
 @Composable
 fun CoffeeAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colors = if (darkTheme) DarkAppColors else LightAppColors
+    CompositionLocalProvider(LocalAppColors provides colors) {
+        MaterialTheme(
+            colorScheme = colors.toScheme(darkTheme),
+            typography = Typography,
+            content = content
+        )
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
 }

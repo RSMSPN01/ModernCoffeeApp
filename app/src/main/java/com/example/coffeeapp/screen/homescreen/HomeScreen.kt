@@ -1,5 +1,6 @@
 package com.example.coffeeapp.screen.homescreen
 
+import com.example.coffeeapp.ui.theme.AppTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -10,12 +11,17 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -27,81 +33,91 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.coffeeapp.R
-import com.example.coffeeapp.screen.ui_components.NavigationBarUI
+import com.example.coffeeapp.screen.ui_components.AppScaffold
+import com.example.coffeeapp.ui.theme.AppShapes
+import com.example.coffeeapp.viewmodel.CartViewModel
+import com.example.coffeeapp.model.coffeeProducts
+import com.example.coffeeapp.viewmodel.ALL_CATEGORY
+import com.example.coffeeapp.viewmodel.FavoritesViewModel
+import com.example.coffeeapp.viewmodel.HomeViewModel
+import kotlinx.coroutines.launch
 
 
 @Composable
-fun HomeScreen(navController: NavHostController) {
-    Scaffold(
-        bottomBar = { NavigationBarUI(navController, "Home") }
+fun HomeScreen(
+    navController: NavHostController,
+    cartViewModel: CartViewModel,
+    favoritesViewModel: FavoritesViewModel,
+    homeViewModel: HomeViewModel
+) {
+    val category by homeViewModel.category.collectAsState()
+    val query by homeViewModel.query.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val products = coffeeProducts.filter {
+        (category == ALL_CATEGORY || it.category.equals(category, ignoreCase = true)) &&
+            it.name.contains(query.trim(), ignoreCase = true)
+    }
+    val colors = AppTheme.colors
+    AppScaffold(
+        navController = navController,
+        page = "Home",
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerpadding ->
         val location = "Solan, Himachal Pradesh"
 
-        // BackGround Color
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(1f / 3f)
-                .background(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            Color(0xFF2D6A4F),
-                            Color(0xFF95D5B2)
-                        )
-                    )
-                )
-        )
-
-        // Coffee card Grid Ui
-
-        CoffeeCardGrid(innerpadding, navController = navController) {
-            // we want to make this scrollable so pass everything in here
+        CoffeeCardGrid(
+            innerpadding, navController, products, cartViewModel,
+            favoritesViewModel = favoritesViewModel,
+            onAdded = { product ->
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    snackbarHostState.showSnackbar("${product.name} added to cart")
+                }
+            }
+        ) {
+            // everything above the grid items scrolls with them
             Column {
-                // Text Field For Location
-
-                Spacer(Modifier.height(15.dp))
                 Text(
                     text = "Location",
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = colors.mutedText
                 )
-                Spacer(Modifier.height(6.dp))
-                Row {
+                Spacer(Modifier.height(4.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = location,
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.text
                     )
                     Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = "Change Location"
+                        painter = painterResource(R.drawable.ic_chevron_down),
+                        contentDescription = "Change Location",
+                        tint = colors.text
                     )
                 }
 
-                // Search Bar
-                Spacer(Modifier.height(35.dp))
-                SearchBar()
+                Spacer(Modifier.height(20.dp))
+                SearchBar(query, homeViewModel::setQuery)
 
-                // Promo Image
-                Spacer(Modifier.height(25.dp))
+                Spacer(Modifier.height(20.dp))
                 Image(
                     painter = painterResource(R.drawable.promo_image),
                     contentDescription = "Promotional Image",
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(160.dp)
-                        .clip(RoundedCornerShape(15.dp)),
+                        .clip(AppShapes.Card)
+                        .background(colors.imageBg),
                     contentScale = ContentScale.Crop,
                 )
 
-                // Category List
-                Spacer(Modifier.height(12.dp))
-                HomeScreenCategory()
-
-                Spacer(Modifier.height(12.dp))
-                // Card UI Spacer
+                Spacer(Modifier.height(16.dp))
+                HomeScreenCategory(category, homeViewModel::selectCategory)
+                Spacer(Modifier.height(4.dp))
             }
-
         }
     }
 }

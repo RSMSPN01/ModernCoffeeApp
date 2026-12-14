@@ -5,49 +5,31 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.coffeeapp.viewmodel.ALL_CATEGORY
 
-@Preview(showBackground = true)
+val coffeeCategories = listOf(
+    ALL_CATEGORY,
+    "Espresso",
+    "Americano",
+    "Ristretto",
+    "Latte",
+    "Cappuccino",
+    "Flat White",
+    "Mocha"
+)
+
 @Composable
-fun HomeScreenCategory() {
-    var context = LocalContext.current
-    // types (Data)
-
-    var categories = listOf(
-        "All Coffees",
-        "Espresso",
-        "Americano",
-        "Ristretto",
-        "Latte",
-        "Cappuccino",
-        "Flat White",
-        "Mocha"
-    )
-    var currentSelected by rememberSaveable { mutableStateOf(categories[0]) }
-    // UI
-
+fun HomeScreenCategory(currentSelected: String, onSelect: (String) -> Unit) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-
-        items(categories) { category ->
-            // Category Ui
-            // lambda function
-            val onClick = {
-                currentSelected = category
-            }
-            CategoryUI(category, onClick, currentSelected)
-
+        items(coffeeCategories) { category ->
+            CategoryUI(category, { onSelect(category) }, currentSelected)
         }
     }
-
 }
