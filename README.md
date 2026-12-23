@@ -26,36 +26,15 @@ Placeholders that do nothing yet: the Settings row and the filter button next to
 
 ## Screenshots
 
-Screenshots live in `docs/screenshots/`. Add these files (PNG) and they will show up below:
-
-| File | Shows |
-|---|---|
-| `welcome.png` | Welcome screen |
-| `home.png` | Home with chips and search (light) |
-| `home-dark.png` | Home in dark theme |
-| `detail.png` | Product detail with size selector |
-| `cart.png` | Cart with payment card |
-| `favorites.png` | Favorites |
-| `profile.png` | Profile with theme row |
-| `profile-edit.png` | Profile edit mode with validation |
-| `tablet-home.png` | Home on a 600dp+ screen (navigation rail) |
-| `tablet-detail.png` | Detail on a 600dp+ screen (side by side) |
-
-<p>
-  <img src="docs/screenshots/welcome.png" width="200" alt="Welcome" />
-  <img src="docs/screenshots/home.png" width="200" alt="Home" />
-  <img src="docs/screenshots/home-dark.png" width="200" alt="Home, dark theme" />
-  <img src="docs/screenshots/detail.png" width="200" alt="Detail" />
+<p align="center">
+  <img src="screenshots/welcome.jpg" width="240" alt="Welcome Screen" />
+  <img src="screenshots/cart.jpg" width="240" alt="Shopping Cart" />
+  <img src="screenshots/favorites.jpg" width="240" alt="Favorites" />
 </p>
-<p>
-  <img src="docs/screenshots/cart.png" width="200" alt="Cart" />
-  <img src="docs/screenshots/favorites.png" width="200" alt="Favorites" />
-  <img src="docs/screenshots/profile.png" width="200" alt="Profile" />
-  <img src="docs/screenshots/profile-edit.png" width="200" alt="Profile edit" />
-</p>
-<p>
-  <img src="docs/screenshots/tablet-home.png" width="420" alt="Home on a tablet" />
-  <img src="docs/screenshots/tablet-detail.png" width="420" alt="Detail on a tablet" />
+
+<p align="center">
+  <img src="screenshots/profile.jpg" width="240" alt="User Profile" />
+  <img src="screenshots/profileSettings.jpg" width="240" alt="Profile Settings" />
 </p>
 
 ## Tech stack
